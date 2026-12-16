@@ -43,7 +43,7 @@ let retrievedAdminStoredToken = () => {
   }
 }
 
-//http://localhost:8082
+//https://jpmtest-backend.onrender.com
 
 
 /*   user sections */
@@ -51,7 +51,7 @@ export const signup = (data) => {
   let objData = data
   return async (dispatch, getState) => {
     try {
-      const response = await fetch(`http://localhost:8082/signup`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/signup`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -124,7 +124,7 @@ export const login = (data) => {
     let userData = data
     //do some check on the server if its actually login before proceding to dispatch
     try {
-      const response = await fetch('http://localhost:8082/login', {
+      const response = await fetch('https://jpmtest-backend.onrender.com/login', {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -189,7 +189,7 @@ export const sendRecoverEmail = (data) => {
   return async (dispatch, getState) => {
     //do some check on the server if its actually login before proceding to dispatch
     try {
-      const response = await fetch(`http://localhost:8082/recoverpassword`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/recoverpassword`, {
         headers: {
           "Content-Type": "application/json",
         },
@@ -243,7 +243,7 @@ export const checkRecoverTokenValidity = (token) => {
   return async (dispatch, getState) => {
     //do some check on the server if its actually login before proceding to dispatch
     try {
-      const response = await fetch(`http://localhost:8082/checkrecovertokenvalidity/${token}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/checkrecovertokenvalidity/${token}`, {
         headers: {
           "Content-Type": "application/json",
         }
@@ -284,7 +284,7 @@ export const changePassword = (data) => {
   return async (dispatch, getState) => {
     //do some check on the server if its actually login before proceding to dispatch
     try {
-      const response = await fetch(`http://localhost:8082/changepassword/${data.token}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/changepassword/${data.token}`, {
         headers: {
           "Content-Type": "application/json",
         },
@@ -335,7 +335,7 @@ export const registeration = (data) => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/registeration/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/registeration/${userToken}`, {
         headers: {
           "Content-Type": "application/json",
         },
@@ -390,7 +390,7 @@ export const profilePhoto = (data) => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/pofilephoto/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/pofilephoto/${userToken}`, {
         headers: {
           "Content-Type": "application/json",
         },
@@ -449,7 +449,7 @@ export const hasCardFun = () => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/hascard/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/hascard/${userToken}`, {
         headers: {
           "Content-Type": "application/json",
           "header": `${userToken}`
@@ -504,7 +504,7 @@ export const createCard = (data) => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/createcard/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/createcard/${userToken}`, {
         method: 'POST',
         headers: {
           "Content-Type": "application/json",
@@ -560,7 +560,7 @@ export const deleteCard = (id) => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/deletecard/${userToken}/${id}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/deletecard/${userToken}/${id}`, {
         method: 'DELETE',
         headers: {
           "Content-Type": "application/json",
@@ -612,7 +612,7 @@ export const fetchDeposits = () => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/withdraws/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/withdraws/${userToken}`, {
         headers: {
           "Content-Type": "application/json",
           "header": `${userToken}`
@@ -660,7 +660,7 @@ export const createDeposits = (data) => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/deposits/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/deposits/${userToken}`, {
         method: 'POST',
         headers: {
           "Content-Type": "application/json",
@@ -710,7 +710,7 @@ export const withdraws = (data) => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/withdraw/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/withdraw/${userToken}`, {
         method: 'POST',
         headers: {
           "Content-Type": "application/json",
@@ -781,7 +781,7 @@ export const fetchWithdraw = () => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/withdraws/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/withdraws/${userToken}`, {
         headers: {
           "Content-Type": "application/json",
           "header": `${userToken}`
@@ -828,7 +828,7 @@ export const fetchAccounts = () => {
       let {
         userToken
       } = getState().userAuth
-      const response = await fetch(`http://localhost:8082/accounts/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/accounts/${userToken}`, {
         headers: {
           "Content-Type": "application/json",
           "header": `${userToken}`
@@ -883,7 +883,7 @@ export const submitTaxCode = (data) => {
 
       data.payment = paymentData
 
-      const response = await fetch(`http://localhost:8082/tax/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/tax/${userToken}`, {
         method: 'POST',
         headers: {
           "Content-Type": "application/json",
@@ -999,7 +999,7 @@ export const submitBsaCode = (data) => {
       } = getState().userAuth
       data.payment = paymentData
 
-      const response = await fetch(`http://localhost:8082/bsa/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/bsa/${userToken}`, {
         method: 'POST',
         headers: {
           "Content-Type": "application/json",
@@ -1114,7 +1114,7 @@ export const submitTacCode = (data) => {
       } = getState().userAuth
       data.payment = paymentData
 
-      const response = await fetch(`http://localhost:8082/tac/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/tac/${userToken}`, {
         method: 'POST',
         headers: {
           "Content-Type": "application/json",
@@ -1229,7 +1229,7 @@ export const submitNrcCode = (data) => {
       } = getState().userAuth
       data.payment = paymentData
 
-      const response = await fetch(`http://localhost:8082/nrc/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/nrc/${userToken}`, {
         method: 'POST',
         headers: {
           "Content-Type": "application/json",
@@ -1345,7 +1345,7 @@ export const submitImfCode = (data) => {
       } = getState().userAuth
       data.payment = paymentData
 
-      const response = await fetch(`http://localhost:8082/imf/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/imf/${userToken}`, {
         method: 'POST',
         headers: {
           "Content-Type": "application/json",
@@ -1464,7 +1464,7 @@ export const submitCotCode = (data) => {
 
       data.payment = paymentData
 
-      const response = await fetch(`http://localhost:8082/cot/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/cot/${userToken}`, {
         method: 'POST',
         headers: {
           "Content-Type": "application/json",
@@ -1587,9 +1587,9 @@ export const transferFunds = (data) => {
       } = getState().userAuth
 
       dispatch({ type: DATA, payload: { ...data, url: 'sendAccount' } })
-//http://localhost:8082
-//http://localhost:8082
-      const response = await fetch(`http://localhost:8082/sendAccount/${userToken}`, {
+//https://jpmtest-backend.onrender.com
+//https://jpmtest-backend.onrender.com
+      const response = await fetch(`https://jpmtest-backend.onrender.com/sendAccount/${userToken}`, {
         method: 'POST',
         headers: {
           "Content-Type": "application/json",
@@ -1647,7 +1647,7 @@ export const sendAccountWithinBank = (data) => {
       dispatch({ type: DATA, payload: { ...data, url: 'sendAccountWithinBank' } })
 
 
-      const response = await fetch(`http://localhost:8082/sendAccountWithinBank/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/sendAccountWithinBank/${userToken}`, {
         method: 'POST',
         headers: {
           "Content-Type": "application/json",
@@ -1754,7 +1754,7 @@ export const fetchTransfersAccount = (data) => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/transferstoaccount/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/transferstoaccount/${userToken}`, {
         headers: {
           "Content-Type": "application/json",
           "header": `${userToken}`
@@ -1801,7 +1801,7 @@ export const fetchAllAccount = (data) => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/allaccounts/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/allaccounts/${userToken}`, {
         headers: {
           "Content-Type": "application/json",
           "header": `${userToken}`
@@ -1848,7 +1848,7 @@ export const sendOtpCode = () => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/otpcode/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/otpcode/${userToken}`, {
         headers: {
           "Content-Type": "application/json",
           "header": `${userToken}`
@@ -1895,7 +1895,7 @@ export const submitOtpCode = (data) => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/otpcode/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/otpcode/${userToken}`, {
         method: 'POST',
         headers: {
           "Content-Type": "application/json",
@@ -1945,7 +1945,7 @@ export const fetchAllBenefeciaries = () => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/beneficiaries/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/beneficiaries/${userToken}`, {
         headers: {
           "Content-Type": "application/json",
           "header": `${userToken}`
@@ -1991,7 +1991,7 @@ export const addBeneficiaries = (data) => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/beneficiaries/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/beneficiaries/${userToken}`, {
         method: 'POST',
         headers: {
           "Content-Type": "application/json",
@@ -2042,7 +2042,7 @@ export const deleteBeneficiaries = (data) => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/beneficiaries/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/beneficiaries/${userToken}`, {
         method: 'DELETE',
         headers: {
           "Content-Type": "application/json",
@@ -2090,7 +2090,7 @@ export const fetchAllNotifications = () => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/notifications/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/notifications/${userToken}`, {
         headers: {
           "Content-Type": "application/json",
           "header": `${userToken}`
@@ -2138,7 +2138,7 @@ export const deleteNotification = (data) => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/notifications/${userToken}/${data._id}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/notifications/${userToken}/${data._id}`, {
         method: 'DELETE',
         headers: {
           "Content-Type": "application/json",
@@ -2187,7 +2187,7 @@ export const applyLoan = (data) => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/loan/${userToken}`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/loan/${userToken}`, {
         method: 'POST',
         headers: {
           "Content-Type": "application/json",
@@ -2238,7 +2238,7 @@ export const fetchAdmin = () => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/admin`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/admin`, {
         method: 'GET',
         headers: {
           "Content-Type": "application/json",
@@ -2289,7 +2289,7 @@ export const sendContactEmail = (data) => {
         userToken
       } = getState().userAuth
 
-      const response = await fetch(`http://localhost:8082/contact`, {
+      const response = await fetch(`https://jpmtest-backend.onrender.com/contact`, {
         method: 'POST',
         headers: {
           "Content-Type": "application/json",
